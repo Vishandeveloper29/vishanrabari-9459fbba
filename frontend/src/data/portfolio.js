@@ -5,13 +5,13 @@
    ========================================================================== */
 
 export const profile = {
-  name: "Kush Pandit",
-  logo: "Kush",
-  role: "Full Stack Developer",
+  name: "Vishan Rabari",
+  logo: "Vishan",
+  role: "Frontend Developer",
   location: "Gandhidham, Gujarat", // profile.portrait
-  email: "kushpandit68775@gmail.com",
-  resumeUrl: "/developer-kush-resume.pdf",
-  resumeFileName: "Kush-Pandit-Resume.pdf",
+  email: "rabarivishan2@gmail.com",
+  resumeUrl: "/",
+  resumeFileName: "Vishan-Rabari-Resume.pdf",
   /* picture that falls onto the About "desk" (shown in black and white) */
   portrait: "/profilepic.png",
   /* small picture inside the hero headline pill (shown in black and white) */
@@ -20,18 +20,18 @@ export const profile = {
 
 /* id picks the icon (see components/icons.jsx): github, linkedin, instagram, x, codepen, coffee */
 export const socials = [
-  { id: "github", label: "GitHub", href: "https://github.com/Kushdeveloper68" },
+  { id: "github", label: "GitHub", href: "https://github.com/Vishandeveloper29" },
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/kushdeveloper",
+    href: "https://www.linkedin.com/in/Vishan-rabari-8a0b4b1b9/",
   },
   {
     id: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/kushdev.js",
+    href: "https://www.instagram.com/Vishandev.js",
   },
-  { id: "x", label: "X", href: "https://x.com/kushdeveloper68" },
+  { id: "x", label: "X", href: "https://x.com/Vishandeveloper29" },
 ];
 
 /* Navbar links. Ids match the section ids in App.jsx. */
@@ -125,7 +125,6 @@ export const skillGroups = [
       ["tailwind", "Tailwind CSS"],
       ["vite", "Vite"],
       ["threejs", "Three.js"],
-      ["redux", "Redux"],
       ["codepen", "CodePen"],
     ],
   },
@@ -272,7 +271,7 @@ export const chapters = [
 ];
 
 /* year the journey starts (drives the Rewind interlude between Projects and Journey) */
-export const journeyStartYear = 2023;
+export const journeyStartYear = 2025;
 
 /* ---------- Contact ---------- */
 export const contact = {
