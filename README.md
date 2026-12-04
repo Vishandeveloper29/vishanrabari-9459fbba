@@ -1,8 +1,8 @@
-# Kush Pandit's Portfolio Website  
+# Vishan's Portfolio Website  
 
 Welcome to the repository for my **personal portfolio website**, showcasing my skills, projects, and journey as a full-stack web developer.  
 
-🔗 **Live Demo**: [Visit my Portfolio](https://kushdeveloper.onrender.com/)  
+🔗 **Live Demo**: [Visit my Portfolio](https://vishandeveloper.me/)  
 
 ---
 
@@ -29,4 +29,3 @@ This portfolio is designed to reflect my passion for web development and coding.
 
 1. Clone the repository to your local machine:  
    ```bash  
-   git clone https://github.com/kushdeveloper68/My-protfolio.git/ 
