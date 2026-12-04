@@ -1,5 +1,5 @@
 
-.sec-ink-statement{--bg:#f2f1ee;--ink:#121212;--mute:rgba(18,18,18,.45);--accent:#c4441f}
+.sec-ink-statement{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:#c4441f}
 .sec-ink-statement{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-ink-statement .gap{height:70vh}
 

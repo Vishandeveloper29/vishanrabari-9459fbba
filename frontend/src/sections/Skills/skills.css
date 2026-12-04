@@ -1,11 +1,11 @@
 
 .sec-skills{
-  --bg:#f2f1ee;
-  --ink:#121212;
-  --mute:#5f5e5a;
+  --bg:#0d0d1a;
+  --ink:#f2f1ee;
+  --mute:#a3a3a8;
   /* with the ink on, text is drawn with "difference": --d is paper minus ink, --dm is paper minus the muted grey */
-  --d:#e0dfdc;
-  --dm:#939394;
+  --d:rgba(255,255,255,.14);
+  --dm:#9a9a9e;
   --ease:cubic-bezier(.7,0,.2,1);
   --lift:cubic-bezier(.2,.8,.2,1);
 }

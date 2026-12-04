@@ -1,12 +1,12 @@
 
     .sec-hero {
-      --bg: #f2f1ee;
-      --ink: #121212;
+      --bg:#0d0d1a;
+      --ink:#f2f1ee;
       --muted: #5b5a56;
       /* text is drawn with "difference", so it shows as ink on paper and flips to white inside the ink trail.
      --d is (paper minus ink), --dm is (paper minus muted grey) */
-      --d: #e0dfdc;
-      --dm: #979798;
+      --d:rgba(255,255,255,.14);
+      --dm:#9a9a9e;
       --edge: clamp(20px, 4vw, 56px);
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
