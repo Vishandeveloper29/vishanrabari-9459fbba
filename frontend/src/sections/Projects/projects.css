@@ -3,8 +3,8 @@
 
 .sec-projects{
   --bg:#0d0d1a;
-  --ink:#111111;
-  --accent:#c4441f;
+  --ink:#f2f1ee;
+  --accent:var(--accent-orange);
 }
 .sec-projects{
   background:var(--bg);

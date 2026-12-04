@@ -2,7 +2,7 @@
 .sec-skills{
   --bg:#0d0d1a;
   --ink:#f2f1ee;
-  --mute:#a3a3a8;
+  --mute:#9a9a9e;
   /* with the ink on, text is drawn with "difference": --d is paper minus ink, --dm is paper minus the muted grey */
   --d:rgba(255,255,255,.14);
   --dm:#9a9a9e;

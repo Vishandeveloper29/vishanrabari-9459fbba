@@ -1,4 +1,4 @@
-.sec-meet{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:#c4441f;background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-meet{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:var(--accent-cyan);background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-meet .scene{height:220vh}
 .sec-meet .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,7vh,64px);padding:0 7vw}
 .sec-meet .say{font:400 clamp(44px,8vw,136px)/1.02 'Instrument Serif',serif;letter-spacing:-.02em;text-align:center}

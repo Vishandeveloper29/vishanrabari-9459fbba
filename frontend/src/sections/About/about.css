@@ -168,7 +168,7 @@
 }
 
 /* ink inversion (same trick as the hero): text is drawn with "difference", so it is ink on paper and flips to white inside the ink */
-.sec-about{--dm:#9a9a9e;--accent:#c4441f}
+.sec-about{--dm:#9a9a9e;--accent:var(--accent-violet)}
 .sec-about.inkon .fluid{z-index:0}
 .sec-about.inkon.pinned .sentence,
 .sec-about.inkon.pinned .para,
