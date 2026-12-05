@@ -27,7 +27,7 @@ export default function Contact() {
 
           <form className="letter" id="letter" noValidate autoComplete="off" onSubmit={(e) => e.preventDefault()}>
             <div className="column" id="column">
-              <h2 className="ph" id="ph">Dear Kush,</h2>
+              <h2 className="ph" id="ph">Dear Vishan,</h2>
               <p className="sentence" id="cSentence">
                 <Words text="I’m " />
                 <input className="blank w" id="f-name" name="name" placeholder="your name" aria-label="Your name" autoComplete="name" />
