@@ -12,11 +12,11 @@
      --accent is the default/brand color; each section below pins
      --accent to one of these so the scroll journey feels colorful
      while body text (--bg/--ink) stays the same everywhere for readability. */
-  --accent-orange:#ff6a3d;
-  --accent-cyan:#2dd4e8;
-  --accent-violet:#b084fc;
-  --accent-lime:#c3f53c;
-  --accent-pink:#ff5fa2;
+  --accent-orange:#e2825d;
+  --accent-cyan:#74c6c9;
+  --accent-violet:#a893d1;
+  --accent-lime:#b7c978;
+  --accent-pink:#d98bac;
   --accent:var(--accent-orange);
 }
 
