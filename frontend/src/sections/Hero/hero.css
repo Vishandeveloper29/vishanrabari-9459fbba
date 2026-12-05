@@ -1,12 +1,12 @@
 
     .sec-hero {
-      --bg:#0d0d1a;
-      --ink:#f2f1ee;
+      --bg:#ffffff;
+      --ink:#16161a;
       --muted: #5b5a56;
       /* text is drawn with "difference", so it shows as ink on paper and flips to white inside the ink trail.
      --d is (paper minus ink), --dm is (paper minus muted grey) */
-      --d:rgba(255,255,255,.14);
-      --dm:#9a9a9e;
+      --d:rgba(0,0,0,.12);
+      --dm:#6e6e74;
       --edge: clamp(20px, 4vw, 56px);
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
@@ -58,7 +58,7 @@
       z-index: 121;
       place-items: center;
       pointer-events: none;
-      color: #f2f1ee;
+      color: #16161a;
       mix-blend-mode: difference;
       font-weight: 400;
       font-size: clamp(96px, 26vw, 380px);

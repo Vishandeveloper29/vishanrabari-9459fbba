@@ -1,7 +1,7 @@
 
 .sec-services{
-  --bg:#0d0d1a;
-  --ink:#f2f1ee;
+  --bg:#ffffff;
+  --ink:#16161a;
   --grey:#5f5e5a;
   --grot:'Space Grotesk','Mona Sans',sans-serif;
   --serif:'Instrument Serif',serif;
@@ -120,7 +120,7 @@
 .sec-services .fallback article{margin:0 auto 64px}
 .sec-services .fallback .desc{position:static;transform:none;margin:18px auto 0}
 /* ---------- ink: the hero's liquid, text flips to white inside it ---------- */
-.sec-services{--d:rgba(255,255,255,.14);--dm:#9a9a9e;--accent:var(--accent-cyan)}
+.sec-services{--d:rgba(0,0,0,.12);--dm:#6e6e74;--accent:var(--accent-cyan)}
 .sec-services .world{background:var(--bg)}
 .sec-services .fluid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sec-services .intro{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;will-change:auto}
@@ -158,3 +158,13 @@
   .sec-services.inkon .cta-button:hover{color:var(--d)}
   .sec-services.inkon .cta-button:hover .cta-arrow{background:var(--d);color:#000}
 }
+
+/* ---------- multi-color: each service name's italic suffix cycles through the palette ---------- */
+.sec-services .row:nth-of-type(8n+1) .name em{color:var(--accent-orange)}
+.sec-services .row:nth-of-type(8n+2) .name em{color:var(--accent-cyan)}
+.sec-services .row:nth-of-type(8n+3) .name em{color:var(--accent-violet)}
+.sec-services .row:nth-of-type(8n+4) .name em{color:var(--accent-lime)}
+.sec-services .row:nth-of-type(8n+5) .name em{color:var(--accent-pink)}
+.sec-services .row:nth-of-type(8n+6) .name em{color:var(--accent-blue)}
+.sec-services .row:nth-of-type(8n+7) .name em{color:var(--accent-yellow)}
+.sec-services .row:nth-of-type(8n+8) .name em{color:var(--accent-teal)}

@@ -1,11 +1,11 @@
 
 .sec-skills{
-  --bg:#0d0d1a;
-  --ink:#f2f1ee;
-  --mute:#9a9a9e;
+  --bg:#ffffff;
+  --ink:#16161a;
+  --mute:#6e6e74;
   /* with the ink on, text is drawn with "difference": --d is paper minus ink, --dm is paper minus the muted grey */
-  --d:rgba(255,255,255,.14);
-  --dm:#9a9a9e;
+  --d:rgba(0,0,0,.12);
+  --dm:#6e6e74;
   --ease:cubic-bezier(.7,0,.2,1);
   --lift:cubic-bezier(.2,.8,.2,1);
 }
@@ -118,3 +118,13 @@
 .sec-skills .t span{filter:none!important}
   .sec-skills .marquee-line{font-size:29px;gap:20px;padding-right:20px}
 }
+
+/* ---------- multi-color: each skill panel's number + open label cycles through the palette ---------- */
+.sec-skills .p:nth-of-type(8n+1) .num,.sec-skills .p:nth-of-type(8n+1).on .vt{color:var(--accent-orange)}
+.sec-skills .p:nth-of-type(8n+2) .num,.sec-skills .p:nth-of-type(8n+2).on .vt{color:var(--accent-cyan)}
+.sec-skills .p:nth-of-type(8n+3) .num,.sec-skills .p:nth-of-type(8n+3).on .vt{color:var(--accent-violet)}
+.sec-skills .p:nth-of-type(8n+4) .num,.sec-skills .p:nth-of-type(8n+4).on .vt{color:var(--accent-lime)}
+.sec-skills .p:nth-of-type(8n+5) .num,.sec-skills .p:nth-of-type(8n+5).on .vt{color:var(--accent-pink)}
+.sec-skills .p:nth-of-type(8n+6) .num,.sec-skills .p:nth-of-type(8n+6).on .vt{color:var(--accent-blue)}
+.sec-skills .p:nth-of-type(8n+7) .num,.sec-skills .p:nth-of-type(8n+7).on .vt{color:var(--accent-yellow)}
+.sec-skills .p:nth-of-type(8n+8) .num,.sec-skills .p:nth-of-type(8n+8).on .vt{color:var(--accent-teal)}

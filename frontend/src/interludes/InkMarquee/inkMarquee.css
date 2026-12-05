@@ -1,5 +1,5 @@
 
-.sec-ink-marquee{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:var(--accent-pink)}
+.sec-ink-marquee{--bg:#ffffff;--ink:#16161a;--mute:rgba(22,22,26,.45);--accent:var(--accent-pink)}
 .sec-ink-marquee{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-ink-marquee .gap{height:70vh}
 
@@ -14,3 +14,13 @@
 .sec-ink-marquee .b .wd{font:900 clamp(66px,11.5vw,190px)/1.05 'Mona Sans',sans-serif;letter-spacing:-.05em;text-transform:uppercase}
 .sec-ink-marquee .b .wd:hover{color:var(--accent)}
 .sec-ink-marquee .b .dt{font-size:clamp(66px,11.5vw,190px);background:var(--ink)}
+
+/* ---------- multi-color: each marquee word hovers to its own accent instead of one fixed color ---------- */
+.sec-ink-marquee .b .wd:nth-of-type(8n+1):hover{color:var(--accent-orange)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+2):hover{color:var(--accent-cyan)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+3):hover{color:var(--accent-violet)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+4):hover{color:var(--accent-lime)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+5):hover{color:var(--accent-pink)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+6):hover{color:var(--accent-blue)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+7):hover{color:var(--accent-yellow)}
+.sec-ink-marquee .b .wd:nth-of-type(8n+8):hover{color:var(--accent-teal)}
