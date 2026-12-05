@@ -17,6 +17,14 @@ function Word({ text, em }) {
   )
 }
 
+const CHIPS = [
+  { t: 'React',    x: '-6%', y: '4%',  z: 28, c: '#61dafb', d: '0s' },
+  { t: 'Three.js', x: '70%', y: '-2%', z: 46, c: '#a78bfa', d: '-1.2s' },
+  { t: 'WebGL',    x: '66%', y: '44%', z: 20, c: '#f472b6', d: '-2.4s' },
+  { t: 'GSAP',     x: '-10%', y: '58%', z: 38, c: '#34d399', d: '-3.1s' },
+  { t: 'Tailwind', x: '70%', y: '90%', z: 52, c: '#38bdf8', d: '-0.6s' },
+]
+
 const PILL_FALLBACK = 'https://picsum.photos/seed/folio-desk/760/280'
 
 export default function Hero() {
@@ -24,7 +32,32 @@ export default function Hero() {
 
   useEffect(() => {
     const nav = document.querySelector('header.nav')
-    return initHero(ref.current, nav)
+    const stop = initHero(ref.current, nav)
+
+    /* parallax for the floating chips: each one moves by its own depth (data-z) */
+    const root = ref.current
+    const chips = [...root.querySelectorAll('.orbit .chip')]
+    const fine = window.matchMedia('(pointer: fine)').matches
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, mx = innerWidth / 2, my = innerHeight * 0.38, px = mx, py = my
+    const onMove = (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; px = e.clientX; py = e.clientY }
+    const tick = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08
+      mx += (px - mx) * 0.1; my += (py - my) * 0.1
+      root.style.setProperty('--mx', mx.toFixed(1) + 'px'); root.style.setProperty('--my', my.toFixed(1) + 'px')
+      chips.forEach((el) => {
+        const z = +el.dataset.z || 0
+        el.style.transform = `translate3d(${(-cx * z).toFixed(2)}px,${(-cy * z).toFixed(2)}px,0)`
+      })
+      raf = requestAnimationFrame(tick)
+    }
+    if (fine && !calm) { addEventListener('pointermove', onMove, { passive: true }); tick() }
+
+    return () => {
+      removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(raf)
+      if (typeof stop === 'function') stop()
+    }
   }, [])
 
   return (
@@ -57,8 +90,26 @@ export default function Hero() {
 
           <div className="art" id="art" aria-hidden="true" />
 
+          {/* floating glass chips around the laptop; they drift with the mouse (parallax, see useEffect) */}
+          <div className="orbit" aria-hidden="true">
+            {CHIPS.map((c) => (
+              <span className="chip" key={c.t} data-z={c.z} style={{ left: c.x, top: c.y }}>
+                <b style={{ animationDelay: c.d }}><i style={{ background: c.c }} />{c.t}</b>
+              </span>
+            ))}
+          </div>
+
           <div className="foot" data-enter>
             <div className="foot-l">
+              <p className="roles" aria-label="Frontend developer, 3D web, interactive UI, accessible UI">
+                <span>I build</span>
+                <span className="rot" aria-hidden="true">
+                  <span className="rin">
+                    <span>React interfaces</span><span>3D on the web</span><span>Interactive UI</span><span>Accessible UI</span><span>React interfaces</span>
+                  </span>
+                </span>
+              </p>
+              <p className="status"><i aria-hidden="true" />Open to new projects</p>
               <p className="lead">
                 Full-stack developer. I design, build and ship fast, accessible products, from the first sketch to the production deploy.
               </p>

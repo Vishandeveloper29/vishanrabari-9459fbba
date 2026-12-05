@@ -15,7 +15,7 @@ export const profile = {
   /* picture that falls onto the About "desk" (shown in black and white) */
   portrait: "/profilepic.png",
   /* small picture inside the hero headline pill (shown in black and white) */
-  heroPill: "/heroback.jpg",
+  heroPill: "/heroback.png",
 };
 
 /* id picks the icon (see components/icons.jsx): github, linkedin, instagram, x, codepen, coffee */

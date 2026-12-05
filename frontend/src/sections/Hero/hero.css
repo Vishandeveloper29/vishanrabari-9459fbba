@@ -1,12 +1,12 @@
 
     .sec-hero {
-      --bg: #f2f1ee;
+      --bg: #f8afbb;
       --ink: #121212;
       --muted: #5b5a56;
       /* text is drawn with "difference", so it shows as ink on paper and flips to white inside the ink trail.
      --d is (paper minus ink), --dm is (paper minus muted grey) */
-      --d: #e0dfdc;
-      --dm: #979798;
+      --d:#e69da9;
+      --dm:#995161;
       --edge: clamp(20px, 4vw, 56px);
       --ease: cubic-bezier(.2, .8, .2, 1);
     }
@@ -505,3 +505,152 @@
       }
     }
   
+
+/* ---------- extra polish: aurora backdrop, glass status chip, button shine ---------- */
+.sec-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vw 38vw at 82% 28%,rgba(255,255,255,.75),transparent 62%),
+    radial-gradient(34vw 34vw at 12% 78%,rgba(181,175,248,.55),transparent 65%),
+    radial-gradient(30vw 30vw at 55% 8%,rgba(175,226,248,.55),transparent 65%),
+    radial-gradient(26vw 26vw at 92% 88%,rgba(248,219,175,.6),transparent 65%);
+  background-repeat:no-repeat;
+  animation:sec-hero-aurora 16s ease-in-out infinite alternate;
+}
+@keyframes sec-hero-aurora{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-2.5vw,1.8vw,0) scale(1.06)}
+  100%{transform:translate3d(2vw,-1.5vw,0) scale(1.02)}
+}
+.sec-hero .status{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:8px 16px 8px 12px;
+  border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--ink);
+  background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 6px 24px rgba(18,18,18,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+}
+.sec-hero .status i{position:relative;width:8px;height:8px;border-radius:50%;background:#18b865}
+.sec-hero .status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#18b865;
+  animation:sec-hero-ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes sec-hero-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.sec-hero .btn{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 28px rgba(18,18,18,.22)}
+.sec-hero .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:translateX(-160%) skewX(-20deg);animation:sec-hero-shine 4.5s ease-in-out 1.5s infinite}
+@keyframes sec-hero-shine{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(380%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){
+  .sec-hero::before,.sec-hero .status i::after,.sec-hero .btn::after{animation:none}
+}
+
+
+/* ---------- orbit chips + role rotator ---------- */
+.sec-hero .orbit{position:absolute;right:var(--edge);top:clamp(88px,12vh,112px);width:min(38vw,580px);height:calc(100svh - 330px);
+  pointer-events:none;z-index:3}
+.sec-hero .chip{position:absolute;will-change:transform}
+.sec-hero .chip b{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;
+  font:600 13px/1 'Mona Sans',system-ui,sans-serif;letter-spacing:.02em;color:#121212;white-space:nowrap;
+  background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 12px 34px rgba(18,18,18,.14),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  animation:sec-hero-float 6s ease-in-out infinite}
+.sec-hero .chip i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 14px currentColor}
+@keyframes sec-hero-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+
+.sec-hero .roles{display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  font:italic 400 clamp(22px,2.4vw,34px)/1.1 'Instrument Serif',serif;letter-spacing:-.01em;color:var(--ink)}
+.sec-hero .roles>span:first-child{opacity:.55}
+.sec-hero .rot{display:block;height:1.15em;overflow:hidden}
+.sec-hero .rin{display:flex;flex-direction:column;animation:sec-hero-rot 12s cubic-bezier(.7,0,.2,1) infinite}
+.sec-hero .rin span{display:block;height:1.15em;line-height:1.15em;white-space:nowrap;
+  background:linear-gradient(90deg,#e0357a,#6d4aff 60%,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes sec-hero-rot{
+  0%,20%{transform:translateY(0)}
+  25%,45%{transform:translateY(-1.15em)}
+  50%,70%{transform:translateY(-2.3em)}
+  75%,95%{transform:translateY(-3.45em)}
+  100%{transform:translateY(-4.6em)}
+}
+@media (max-width:900px){.sec-hero .orbit{display:none}}
+@media (prefers-reduced-motion:reduce){.sec-hero .chip b,.sec-hero .rin{animation:none}}
+
+/* ---------- centred hero text ---------- */
+@media (min-width:768px){
+  .sec-hero .hero{padding-top:clamp(84px,11vh,110px);padding-bottom:clamp(64px,8vh,84px);gap:clamp(28px,6vh,64px);justify-content:center}
+  .sec-hero h1{text-align:center;font-size:clamp(36px,min(9.6vw,calc((100svh - 430px)/4.7)),200px)}
+  /* foot becomes one compact centred cluster: [role + status] / lead / [button + link + icons] */
+  .sec-hero .foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px;text-align:center}
+  .sec-hero .foot-l{display:contents}
+  .sec-hero .roles,.sec-hero .status{margin:0}
+  .sec-hero .lead{flex:0 0 100%;max-width:none;padding-inline:max(0px,calc(50% - 17em));margin:4px 0 6px}
+  .sec-hero .cta{margin:0;flex:0 0 auto}
+  .sec-hero .social{flex:0 0 auto;justify-self:auto}
+  .sec-hero .social-l{display:none}
+  .sec-hero .rin span{text-align:left}
+  /* smaller laptop in the top-right corner so it no longer covers the centred headline */
+  .sec-hero .art,.sec-hero .orbit{width:min(20vw,280px);height:min(230px,calc(100svh - 560px))}
+}
+
+/* ---------- cursor spotlight behind the headline ---------- */
+.sec-hero .hero::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(460px circle at var(--mx,50%) var(--my,38%),rgba(255,255,255,.65),rgba(255,255,255,.18) 45%,transparent 70%)}
+@media (hover:none),(prefers-reduced-motion:reduce){.sec-hero .hero::before{display:none}}
+
+/* ---------- hover effects on the headline ---------- */
+/* every word lifts, tilts and lights up a neon glow behind it. The glow sits behind the ink canvas (z-index:-1),
+   and the letters are drawn with "difference", so they flip colour over it. The engine owns .ch's transform, so we only touch .w / .pill. */
+@media (hover:hover) and (pointer:fine){
+  .sec-hero .w{position:relative;transition:transform .55s cubic-bezier(.2,1.4,.3,1);cursor:default}
+  .sec-hero .w::before{
+    content:"";position:absolute;inset:8% -6% 2%;z-index:-1;border-radius:46%;pointer-events:none;
+    background:conic-gradient(from 0deg,#ff5fa2,#ffb35f,#fff35f,#5fffa8,#5fd8ff,#8f6bff,#ff5fa2);
+    filter:blur(22px) saturate(1.3);opacity:0;transform:scale(.7);
+    transition:opacity .45s ease,transform .6s cubic-bezier(.2,1.4,.3,1);
+  }
+  .sec-hero .w:hover{transform:translateY(-.06em) rotate(-2.2deg) scale(1.05)}
+  .sec-hero .ln:nth-child(even) .w:hover{transform:translateY(-.06em) rotate(2.2deg) scale(1.05)}
+  .sec-hero .w:hover::before{opacity:.95;transform:scale(1);animation:sec-hero-spin 3.5s linear infinite}
+  .sec-hero .w.em:hover{transform:translateY(-.08em) rotate(-4deg) scale(1.1)}
+
+  /* the photo pill stretches wide, like it's being pulled open */
+  .sec-hero .pill{transition:width .7s cubic-bezier(.2,1.3,.3,1),transform .5s var(--ease),box-shadow .4s}
+  .sec-hero .pill:hover{width:3.3em;transform:rotate(-3deg);box-shadow:0 .08em .4em rgba(224,53,122,.45),0 0 0 .04em rgba(255,255,255,.85)}
+  .sec-hero .pill:hover img{filter:none;transform:scale(1.12)}
+  .sec-hero .pill img{transition:transform .9s var(--ease),filter .5s}
+
+  /* CTA button: gradient floods in from the left, arrow flies out */
+  .sec-hero .btn{background-image:linear-gradient(100deg,#e0357a,#6d4aff 55%,#0ea5e9);background-repeat:no-repeat;background-size:0% 100%;
+    transition:transform .35s var(--ease),background-size .55s var(--ease),color .3s,box-shadow .3s}
+  .sec-hero .btn:hover{background-color:var(--ink);background-size:100% 100%;color:#fff;transform:translateY(-3px) scale(1.04);
+    box-shadow:inset 0 0 0 1.5px transparent,0 16px 40px rgba(109,74,255,.45)}
+
+  /* status chip + role line react too */
+  .sec-hero .status{transition:transform .4s var(--ease),box-shadow .4s}
+  .sec-hero .status:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 34px rgba(24,184,101,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+  .sec-hero .rin{transition:filter .4s}
+  .sec-hero .roles:hover .rin{filter:saturate(1.6) drop-shadow(0 0 10px rgba(109,74,255,.45))}
+
+  /* tech chips: grow, glow and light their dot */
+  .sec-hero .chip b{pointer-events:auto;cursor:default;transition:transform .4s cubic-bezier(.2,1.4,.3,1),box-shadow .4s,background .4s}
+  .sec-hero .chip b:hover{animation-play-state:paused;transform:scale(1.18) rotate(-3deg);background:rgba(255,255,255,.7);
+    box-shadow:0 18px 44px rgba(109,74,255,.32),inset 0 1px 0 #fff}
+}
+@keyframes sec-hero-spin{to{filter:blur(22px) saturate(1.3) hue-rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .sec-hero .w:hover::before{animation:none}
+  .sec-hero .w,.sec-hero .pill,.sec-hero .btn{transition:none}
+}
+
+
+/* ---------- centred on phones too ---------- */
+@media (max-width:767px){
+  .sec-hero .hero{justify-content:center;text-align:center}
+  .sec-hero h1{text-align:center}
+  .sec-hero .foot,.sec-hero .foot-l{display:flex;flex-direction:column;align-items:center;text-align:center;grid-column:auto}
+  .sec-hero .lead{margin-inline:auto}
+  .sec-hero .roles,.sec-hero .cta,.sec-hero .icons{justify-content:center}
+  .sec-hero .social{justify-self:center;justify-items:center}
+}
+
+/* soft fade at the bottom of the hero into the next section's cream, so the pink doesn't end in a hard line */
+.sec-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(60px,10vh,110px);pointer-events:none;z-index:6;
+  background:linear-gradient(180deg,transparent,#f2f1ee)}
