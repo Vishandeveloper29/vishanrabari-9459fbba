@@ -1,11 +1,11 @@
 
 .sec-skills{
-  --bg:#0d0d1a;
-  --ink:#f2f1ee;
-  --mute:#9a9a9e;
+  --bg:#f2f1ee;
+  --ink:#121212;
+  --mute:#5f5e5a;
   /* with the ink on, text is drawn with "difference": --d is paper minus ink, --dm is paper minus the muted grey */
-  --d:rgba(255,255,255,.14);
-  --dm:#9a9a9e;
+  --d:#e0dfdc;
+  --dm:#939394;
   --ease:cubic-bezier(.7,0,.2,1);
   --lift:cubic-bezier(.2,.8,.2,1);
 }
@@ -119,12 +119,13 @@
   .sec-skills .marquee-line{font-size:29px;gap:20px;padding-right:20px}
 }
 
-/* ---------- multi-color: each skill panel's number + open label cycles through the palette ---------- */
-.sec-skills .p:nth-of-type(8n+1) .num,.sec-skills .p:nth-of-type(8n+1).on .vt{color:var(--accent-orange)}
-.sec-skills .p:nth-of-type(8n+2) .num,.sec-skills .p:nth-of-type(8n+2).on .vt{color:var(--accent-cyan)}
-.sec-skills .p:nth-of-type(8n+3) .num,.sec-skills .p:nth-of-type(8n+3).on .vt{color:var(--accent-violet)}
-.sec-skills .p:nth-of-type(8n+4) .num,.sec-skills .p:nth-of-type(8n+4).on .vt{color:var(--accent-lime)}
-.sec-skills .p:nth-of-type(8n+5) .num,.sec-skills .p:nth-of-type(8n+5).on .vt{color:var(--accent-pink)}
-.sec-skills .p:nth-of-type(8n+6) .num,.sec-skills .p:nth-of-type(8n+6).on .vt{color:var(--accent-blue)}
-.sec-skills .p:nth-of-type(8n+7) .num,.sec-skills .p:nth-of-type(8n+7).on .vt{color:var(--accent-yellow)}
-.sec-skills .p:nth-of-type(8n+8) .num,.sec-skills .p:nth-of-type(8n+8).on .vt{color:var(--accent-teal)}
+/* colour per skill group */
+.sec-skills .p:nth-child(5n+1){--sc:#e4572e}
+.sec-skills .p:nth-child(5n+2){--sc:#2563eb}
+.sec-skills .p:nth-child(5n+3){--sc:#12a150}
+.sec-skills .p:nth-child(5n+4){--sc:#c026d3}
+.sec-skills .p:nth-child(5n){--sc:#d68a00}
+.sec-skills .p::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:28px;border-radius:3px;background:var(--sc);transition:width .8s var(--ease);z-index:1}
+.sec-skills .p.on::before,.sec-skills .p:hover::before{width:72px}
+.sec-skills .ic{background:color-mix(in srgb,var(--sc) 14%,transparent)}
+.sec-skills .t:hover span{color:var(--sc)}

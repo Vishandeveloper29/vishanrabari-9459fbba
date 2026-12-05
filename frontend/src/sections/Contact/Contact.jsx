@@ -23,7 +23,7 @@ export default function Contact() {
 
       <section className="contact" id="contactPin">
         <div className="stage" id="cStage">
-          <h2 className="dear" id="dear" aria-hidden="true"><span className="dw">Dear</span> <span className="kush">Vishan</span><span className="dc">,</span></h2>
+          <h2 className="dear" id="dear" aria-hidden="true"><span className="dw">Dear</span> <span className="kush">Kush</span><span className="dc">,</span></h2>
 
           <form className="letter" id="letter" noValidate autoComplete="off" onSubmit={(e) => e.preventDefault()}>
             <div className="column" id="column">

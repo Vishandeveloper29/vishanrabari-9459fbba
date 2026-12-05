@@ -574,7 +574,7 @@ export default function initAbout(sec, { portrait }) {
         c.style.opacity = (e * (1 - k)).toFixed(3);
         c.style.translate = "0 " + (-k * 46 + (1 - e) * 30).toFixed(1) + "px";
         c.style.filter = k > 0.001 ? `blur(${(k * 6).toFixed(2)}px)` : "";
-        const rgb = c._a ? "196,68,31" : RGB;
+        const rgb = c._a ? "109,74,255" : RGB;
         c.style.color = `rgba(${rgb},${fill.toFixed(3)})`;
         c.style.webkitTextStroke = `${(1.25 * (1 - fill)).toFixed(2)}px rgba(${rgb},${(1 - fill).toFixed(3)})`;
       });

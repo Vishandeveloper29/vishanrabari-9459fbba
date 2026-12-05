@@ -2,9 +2,9 @@
 
 
 .sec-projects{
-  --bg:#0d0d1a;
-  --ink:#f2f1ee;
-  --accent:var(--accent-orange);
+  --bg:#f2f1ee;
+  --ink:#111111;
+  --accent:#e4572e;
 }
 .sec-projects{
   background:var(--bg);
@@ -25,7 +25,7 @@
   position:absolute;
   z-index:1;
   overflow:hidden;
-  background:#1a1a1a;
+  background:#e5e2da;
   color:#fff;
   text-decoration:none;
   cursor:pointer;
@@ -114,13 +114,13 @@
 .sec-projects .blob{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
 .sec-projects .fluid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-/* ---------- multi-color: each card around the circle gets its own accent, cycling through the palette ---------- */
-.sec-projects .card:nth-of-type(8n+1){--accent:var(--accent-orange)}
-.sec-projects .card:nth-of-type(8n+2){--accent:var(--accent-cyan)}
-.sec-projects .card:nth-of-type(8n+3){--accent:var(--accent-violet)}
-.sec-projects .card:nth-of-type(8n+4){--accent:var(--accent-lime)}
-.sec-projects .card:nth-of-type(8n+5){--accent:var(--accent-pink)}
-.sec-projects .card:nth-of-type(8n+6){--accent:var(--accent-blue)}
-.sec-projects .card:nth-of-type(8n+7){--accent:var(--accent-yellow)}
-.sec-projects .card:nth-of-type(8n+8){--accent:var(--accent-teal)}
-.sec-projects .card{box-shadow:inset 0 0 0 2px var(--accent)}
+/* colour per project card */
+.sec-projects .card:nth-child(6n+1){--cc:#e4572e}
+.sec-projects .card:nth-child(6n+2){--cc:#2563eb}
+.sec-projects .card:nth-child(6n+3){--cc:#12a150}
+.sec-projects .card:nth-child(6n+4){--cc:#c026d3}
+.sec-projects .card:nth-child(6n+5){--cc:#d68a00}
+.sec-projects .card:nth-child(6n){--cc:#0b9aa8}
+.sec-projects .card{background:#1a1a1a}
+.sec-projects .card h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc,#e4572e);margin-right:8px}
+.sec-projects .card .arrow path{stroke:var(--cc,#fff)}

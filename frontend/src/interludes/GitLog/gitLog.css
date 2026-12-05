@@ -1,5 +1,5 @@
 
-.sec-git-log{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:var(--accent-lime)}
+.sec-git-log{--bg:#f2f1ee;--ink:#121212;--mute:rgba(18,18,18,.45);--accent:#e4572e}
 .sec-git-log{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-git-log .gap{height:70vh}
 
@@ -15,12 +15,15 @@
 .sec-git-log .row.r2 .c:hover em{color:var(--ink)}
 .sec-git-log .dt{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin:0 3vw;align-self:center;opacity:.35;flex:none}
 
-/* ---------- multi-color: each commit row's label cycles through the palette ---------- */
-.sec-git-log .row:nth-of-type(8n+1) .c u{color:var(--accent-orange)}
-.sec-git-log .row:nth-of-type(8n+2) .c u{color:var(--accent-cyan)}
-.sec-git-log .row:nth-of-type(8n+3) .c u{color:var(--accent-violet)}
-.sec-git-log .row:nth-of-type(8n+4) .c u{color:var(--accent-lime)}
-.sec-git-log .row:nth-of-type(8n+5) .c u{color:var(--accent-pink)}
-.sec-git-log .row:nth-of-type(8n+6) .c u{color:var(--accent-blue)}
-.sec-git-log .row:nth-of-type(8n+7) .c u{color:var(--accent-yellow)}
-.sec-git-log .row:nth-of-type(8n+8) .c u{color:var(--accent-teal)}
+/* each commit gets its own colour (label + hover) */
+.sec-git-log .row>span:nth-child(10n+1){--accent:#e4572e}
+.sec-git-log .row>span:nth-child(10n+3){--accent:#2563eb}
+.sec-git-log .row>span:nth-child(10n+5){--accent:#12a150}
+.sec-git-log .row>span:nth-child(10n+7){--accent:#c026d3}
+.sec-git-log .row>span:nth-child(10n+9){--accent:#d68a00}
+.sec-git-log .dt{background:var(--accent)}
+.sec-git-log .row>i.dt:nth-child(10n+2){background:#e4572e;opacity:.6}
+.sec-git-log .row>i.dt:nth-child(10n+4){background:#2563eb;opacity:.6}
+.sec-git-log .row>i.dt:nth-child(10n+6){background:#12a150;opacity:.6}
+.sec-git-log .row>i.dt:nth-child(10n+8){background:#c026d3;opacity:.6}
+.sec-git-log .row>i.dt:nth-child(10n+10){background:#d68a00;opacity:.6}

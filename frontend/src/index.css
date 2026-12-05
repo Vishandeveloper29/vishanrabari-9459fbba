@@ -1,33 +1,8 @@
-/* Shared dark-theme tokens. Each section still pins --bg/--ink/--accent/--dm locally
-   (kept intentionally, so a section stays correct even if loaded alone) — but every
-   section should pin them to THESE values. If a color needs to change site-wide,
-   change it here first, then grep for the hex below to keep sections in sync. */
-:root{
-  --bg:#0d0d1a;       /* page background */
-  --ink:#f2f1ee;      /* primary text on --bg */
-  --dm:#9a9a9e;       /* dimmed / secondary text on --bg */
-  --divider:rgba(255,255,255,.14);
-
-  /* Vibrant accent family — tuned for contrast on #0d0d1a.
-     --accent is the default/brand color; each section below pins
-     --accent to one of these so the scroll journey feels colorful
-     while body text (--bg/--ink) stays the same everywhere for readability. */
-  --accent-orange:#e2825d;
-  --accent-cyan:#74c6c9;
-  --accent-violet:#a893d1;
-  --accent-lime:#b7c978;
-  --accent-pink:#d98bac;
-  --accent-blue:#7ea8d8;
-  --accent-yellow:#dcb968;
-  --accent-teal:#6bb6a6;
-  --accent:var(--accent-orange);
-}
-
 /* Global base. Every section keeps its own scoped stylesheet (.sec-hero, .sec-about, ...), so nothing here can bleed into a section. */
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:#0d0d1a;color:#f2f1ee;
+  background:#fff1c9;color:#121212;
   font-family:'Mona Sans',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;

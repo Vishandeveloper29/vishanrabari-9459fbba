@@ -1,5 +1,5 @@
 
-.sec-ink-marquee{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:var(--accent-pink)}
+.sec-ink-marquee{--bg:#f2f1ee;--ink:#121212;--mute:rgba(18,18,18,.45);--accent:#0f9d58}
 .sec-ink-marquee{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-ink-marquee .gap{height:70vh}
 
@@ -15,12 +15,13 @@
 .sec-ink-marquee .b .wd:hover{color:var(--accent)}
 .sec-ink-marquee .b .dt{font-size:clamp(66px,11.5vw,190px);background:var(--ink)}
 
-/* ---------- multi-color: each marquee word hovers to its own accent instead of one fixed color ---------- */
-.sec-ink-marquee .b .wd:nth-of-type(8n+1):hover{color:var(--accent-orange)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+2):hover{color:var(--accent-cyan)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+3):hover{color:var(--accent-violet)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+4):hover{color:var(--accent-lime)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+5):hover{color:var(--accent-pink)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+6):hover{color:var(--accent-blue)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+7):hover{color:var(--accent-yellow)}
-.sec-ink-marquee .b .wd:nth-of-type(8n+8):hover{color:var(--accent-teal)}
+/* colourful dots and hover words */
+.sec-ink-marquee .trk>span:nth-child(6n+1) .dt,.sec-ink-marquee .trk>span:nth-child(6n+1) .wd{--c:#e4572e}
+.sec-ink-marquee .trk>span:nth-child(6n+2) .dt,.sec-ink-marquee .trk>span:nth-child(6n+2) .wd{--c:#2563eb}
+.sec-ink-marquee .trk>span:nth-child(6n+3) .dt,.sec-ink-marquee .trk>span:nth-child(6n+3) .wd{--c:#12a150}
+.sec-ink-marquee .trk>span:nth-child(6n+4) .dt,.sec-ink-marquee .trk>span:nth-child(6n+4) .wd{--c:#c026d3}
+.sec-ink-marquee .trk>span:nth-child(6n+5) .dt,.sec-ink-marquee .trk>span:nth-child(6n+5) .wd{--c:#d68a00}
+.sec-ink-marquee .trk>span:nth-child(6n) .dt,.sec-ink-marquee .trk>span:nth-child(6n) .wd{--c:#0b9aa8}
+.sec-ink-marquee .dt,.sec-ink-marquee .b .dt{background:var(--c,var(--accent))}
+.sec-ink-marquee .a .wd:hover{color:var(--c,var(--ink))}
+.sec-ink-marquee .b .wd:hover{color:var(--c,var(--accent))}

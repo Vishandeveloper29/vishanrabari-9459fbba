@@ -1,9 +1,9 @@
 
 .sec-about{
-  --bg:#0d0d1a;
-  --ink:#f2f1ee;
+  --bg:#f2f1ee;
+  --ink:#121212;
   /* the heading is drawn with "difference": ink on paper, white inside the ink. --d = paper minus ink */
-  --d:rgba(255,255,255,.14);
+  --d:#e0dfdc;
   --edge:clamp(20px,4vw,56px);
   --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -168,7 +168,7 @@
 }
 
 /* ink inversion (same trick as the hero): text is drawn with "difference", so it is ink on paper and flips to white inside the ink */
-.sec-about{--dm:#9a9a9e;--accent:var(--accent-violet)}
+.sec-about{--dm:#87888a;--accent:#6d4aff}
 .sec-about.inkon .fluid{z-index:0}
 .sec-about.inkon.pinned .sentence,
 .sec-about.inkon.pinned .para,

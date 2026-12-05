@@ -16,7 +16,7 @@ function parse() {
   })
 }
 const WORDS = parse()
-const mix = (t) => { const a = [18, 18, 18], b = [196, 68, 31]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})` }
+const mix = (t) => { const a = [18, 18, 18], b = [192, 38, 211]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})` }
 
 /* each word is inked as the scroll reaches it; the cursor lights the ghost words nearby */
 function init(sec) {
