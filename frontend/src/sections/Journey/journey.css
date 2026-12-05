@@ -1,5 +1,5 @@
 
-.sec-journey{--bg:#ffffff;--ink:#16161a;--mute:#6e6e74;--d:rgba(0,0,0,.12);--dm:#6e6e74;--accent:var(--accent-pink)}
+.sec-journey{--bg:#0d0d1a;--ink:#f2f1ee;--mute:#9a9a9e;--d:rgba(255,255,255,.14);--dm:#9a9a9e;--accent:var(--accent-pink)}
 .sec-journey{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-journey .journey{position:relative;height:100vh}
 .sec-journey .stage{position:absolute;inset:0;overflow:hidden;background:var(--bg)}

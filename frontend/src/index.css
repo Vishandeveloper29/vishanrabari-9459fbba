@@ -3,12 +3,12 @@
    section should pin them to THESE values. If a color needs to change site-wide,
    change it here first, then grep for the hex below to keep sections in sync. */
 :root{
-  --bg:#ffffff;       /* page background */
-  --ink:#16161a;      /* primary text on --bg */
-  --dm:#6e6e74;       /* dimmed / secondary text on --bg */
-  --divider:rgba(0,0,0,.12);
+  --bg:#0d0d1a;       /* page background */
+  --ink:#f2f1ee;      /* primary text on --bg */
+  --dm:#9a9a9e;       /* dimmed / secondary text on --bg */
+  --divider:rgba(255,255,255,.14);
 
-  /* Vibrant accent family — tuned for contrast on #ffffff.
+  /* Vibrant accent family — tuned for contrast on #0d0d1a.
      --accent is the default/brand color; each section below pins
      --accent to one of these so the scroll journey feels colorful
      while body text (--bg/--ink) stays the same everywhere for readability. */
@@ -27,7 +27,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:#ffffff;color:#16161a;
+  background:#0d0d1a;color:#f2f1ee;
   font-family:'Mona Sans',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;

@@ -1,5 +1,5 @@
 .nav,.skip{
-  --bg:#ffffff;--ink:#16161a;--d:rgba(0,0,0,.12);
+  --bg:#0d0d1a;--ink:#f2f1ee;--d:rgba(255,255,255,.14);
   --edge:clamp(20px,4vw,56px);
   --ease:cubic-bezier(.2,.8,.2,1);
 }

@@ -1,5 +1,5 @@
 
-.sec-stamp-slam{--bg:#ffffff;--ink:#16161a;--mute:rgba(22,22,26,.45);--accent:var(--accent-lime)}
+.sec-stamp-slam{--bg:#0d0d1a;--ink:#f2f1ee;--mute:rgba(242,241,238,.45);--accent:var(--accent-lime)}
 .sec-stamp-slam{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-stamp-slam .gap{height:70vh}
 

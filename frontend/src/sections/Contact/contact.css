@@ -1,5 +1,5 @@
 
-.sec-contact{--bg:#ffffff;--ink:#16161a;--lt:#16161a;--lm:rgba(22,22,26,.55);--accent:var(--accent-orange);--fs:clamp(20px,2.45vw,40px);--big:clamp(64px,12.5vw,220px);--small:clamp(36px,4.6vw,76px)}
+.sec-contact{--bg:#0d0d1a;--ink:#f2f1ee;--lt:#f2f1ee;--lm:rgba(242,241,238,.55);--accent:var(--accent-orange);--fs:clamp(20px,2.45vw,40px);--big:clamp(64px,12.5vw,220px);--small:clamp(36px,4.6vw,76px)}
 .sec-contact{background:var(--bg);color:var(--lt);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .sec-contact ::selection{background:var(--lt);color:var(--ink)}
 .sec-contact .fluid,
